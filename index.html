@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Diagnóstico de Eficiência Operacional e Financeiro Privado</title>
+<meta name="description" content="Descubra onde sua empresa está perdendo eficiência, lucro, margem e tranquilidade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{min-height:100vh;overflow-x:hidden;}
+img,svg{display:block;max-width:100%;}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+input{font:inherit;color:inherit;}
+a{color:inherit;text-decoration:none;}
+::selection{background:#a58a5c;color:#0e2536;}
+
+:root{
+  /* Azul petróleo — vivo, porém sóbrio */
+  --bg:#0e2536; --bg2:#112a3c; --card:#132f42; --card2:#183848;
+  /* Bronze/champagne mate — sem saturação artificial */
+  --border:rgba(165,138,92,.14); --border2:rgba(165,138,92,.28);
+  --accent:#a58a5c; --accent-soft:#8f7550;
+  --ink:#0e2536;
+  /* Texto — branco quebrado, nunca puro */
+  --white:#eef0ee; --cream:#e8e2d6; --gray:#b7c2c8; --gray2:#6c828d;
+  --danger:#d98d7f; --success:#7bc9a3;
+  --r-xl:24px; --r-lg:16px; --r-md:12px; --r-sm:10px;
+  --shadow:0 30px 70px -30px rgba(0,0,0,.65);
+  --f-display:'Playfair Display',serif; --f-body:'Inter',sans-serif;
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+body{
+  font-family:var(--f-body);
+  background:
+    radial-gradient(circle at 50% -10%, rgba(165,138,92,.06), transparent 55%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+  color:var(--white); line-height:1.55; -webkit-font-smoothing:antialiased;
+  letter-spacing:.01em;
+}
+.container{width:100%;max-width:1040px;margin:0 auto;padding:0 20px;}
+h1,h2,h3{font-family:var(--f-display);}
+.hidden{display:none !important;}
+.fade-in{animation:fadeIn .5s var(--ease);}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+.connector{display:flex;flex-direction:column;align-items:center;gap:0;height:60px;position:relative;z-index:2;}
+.connector .line{width:1px;flex:1;background:linear-gradient(180deg,transparent,var(--border2),transparent);}
+.connector .diamond{width:6px;height:6px;background:var(--accent);transform:rotate(45deg);margin:-3px 0;opacity:.85;}
+
+.logo{display:inline-flex;align-items:center;gap:14px;margin-bottom:28px;}
+.logo .mark{width:34px;height:34px;border:1px solid var(--border2);transform:rotate(45deg);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.logo .mark .inner{transform:rotate(-45deg);width:6px;height:6px;background:var(--accent);}
+.logo .txt{font-size:12px;line-height:1.35;color:var(--gray);font-weight:500;text-align:left;letter-spacing:.05em;text-transform:uppercase;}
+.logo .txt b{display:block;font-weight:700;color:var(--white);font-size:13.5px;letter-spacing:.07em;margin-top:1px;}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:18px 34px;
+  border-radius:6px;font-weight:600;font-size:13.5px;letter-spacing:.06em;transition:all .3s var(--ease);text-transform:uppercase;}
+.btn-gold{background:var(--accent-soft);color:var(--white);border:1px solid var(--accent);box-shadow:0 14px 30px -14px rgba(0,0,0,.5);}
+.btn-gold:hover{background:var(--accent);transform:translateY(-1px);box-shadow:0 18px 36px -14px rgba(0,0,0,.6);}
+.btn-outline{background:transparent;color:var(--white);border:1px solid var(--border2);}
+.btn-outline:hover{border-color:var(--accent);background:rgba(165,138,92,.06);}
+.btn-block{width:100%;}
+.btn-gold:disabled{opacity:.3;cursor:not-allowed;transform:none;box-shadow:none;}
+.link-back{font-size:13px;color:var(--gray);font-weight:500;display:inline-flex;align-items:center;gap:6px;letter-spacing:.02em;}
+.link-back:hover{color:var(--white);}
+.lock-note{font-size:11.5px;color:var(--gray2);font-weight:400;display:inline-flex;align-items:center;gap:6px;letter-spacing:.02em;}
+
+.hero{padding:84px 0 56px;text-align:center;position:relative;}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:24px;}
+.eyebrow::before,.eyebrow::after{content:"";width:20px;height:1px;background:var(--border2);}
+.hero h1{font-size:clamp(26px,4.2vw,39px);font-weight:600;line-height:1.36;max-width:740px;margin:0 auto 22px;color:var(--white);letter-spacing:0;}
+.hero h1 em{font-style:italic;font-weight:600;color:var(--cream);}
+.hero-sub{font-size:15.5px;color:var(--gray);max-width:580px;margin:0 auto 42px;line-height:1.85;font-weight:400;}
+.hero-sub b{color:var(--white);font-weight:600;}
+
+.feat-row{display:grid;grid-template-columns:1fr 1fr;gap:1px;max-width:740px;margin:0 auto;
+  border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;background:var(--border);}
+.feat-card{background:var(--card);padding:26px 22px;text-align:left;transition:background .25s;}
+.feat-card:hover{background:var(--card2);}
+.feat-card .ic{font-size:16px;margin-bottom:12px;opacity:.75;color:var(--accent);}
+.feat-card h4{font-size:13.5px;font-weight:600;margin-bottom:6px;color:var(--white);letter-spacing:.01em;}
+.feat-card p{font-size:12.5px;color:var(--gray);line-height:1.6;font-weight:400;}
+
+.hero-cta-wrap{margin-top:38px;display:flex;flex-direction:column;align-items:center;gap:16px;}
+.hero-foot{font-size:13px;color:var(--gray2);letter-spacing:.02em;font-weight:400;}
+.hero-foot b{color:var(--gray);font-weight:600;}
+
+.belief{padding:64px 0 76px;position:relative;}
+.belief-inner{max-width:640px;margin:0 auto;text-align:center;}
+.belief h2{font-size:clamp(21px,3.2vw,28px);font-weight:600;color:var(--white);line-height:1.45;}
+.belief h2 em{display:block;font-style:italic;font-weight:600;color:var(--cream);margin-top:10px;font-size:clamp(22px,3.4vw,30px);}
+.belief-text{margin-top:32px;font-size:15px;color:var(--gray);line-height:2.1;font-weight:400;}
+.belief-text b{color:var(--white);font-weight:600;}
+.belief-close{margin-top:30px;font-size:15.5px;font-weight:500;color:var(--cream);border-top:1px solid var(--border);
+  padding-top:26px;font-style:italic;font-family:var(--f-display);}
+
+.diagnostico{padding:0 0 76px;position:relative;}
+.diag-frame{border:1px solid var(--border);border-radius:var(--r-xl);background:linear-gradient(165deg,var(--card),var(--bg2));
+  box-shadow:var(--shadow);padding:46px 42px;position:relative;overflow:hidden;}
+.diag-frame::before{content:"";position:absolute;top:0;left:8%;right:8%;height:1px;background:var(--border2);}
+.wizard-inner{max-width:560px;margin:0 auto;text-align:left;}
+
+.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.progress-top .lbl{font-size:12.5px;color:var(--gray2);font-weight:500;letter-spacing:.03em;}
+.progress-top .pct{font-size:12.5px;color:var(--accent);font-weight:600;}
+.progress-bar-bg{height:3px;border-radius:100px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:36px;}
+.progress-bar-fill{height:100%;border-radius:100px;background:var(--accent);transition:width .4s var(--ease);}
+
+.q-title{font-size:clamp(19px,3vw,24px);font-weight:600;line-height:1.42;margin-bottom:10px;color:var(--white);}
+.q-sub{font-size:13.5px;color:var(--gray2);margin-bottom:24px;line-height:1.65;font-weight:400;}
+
+.q-input{width:100%;padding:17px 20px;border-radius:var(--r-md);border:1px solid var(--border2);
+  background:rgba(255,255,255,.03);color:var(--white);font-size:15.5px;transition:border-color .2s,box-shadow .2s;font-weight:400;}
+.q-input::placeholder{color:var(--gray2);}
+.q-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(165,138,92,.10);}
+.field-error{font-size:12px;color:var(--danger);margin-top:8px;display:none;}
+.field.invalid .q-input{border-color:var(--danger);}
+.field.invalid .field-error{display:block;}
+
+.choice-list{display:flex;flex-direction:column;gap:9px;}
+.choice-item{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
+  padding:16px 18px;border-radius:var(--r-md);border:1px solid var(--border2);background:rgba(255,255,255,.02);
+  cursor:pointer;transition:all .2s var(--ease);text-align:left;}
+.choice-item:hover{border-color:var(--accent-soft);}
+.choice-item .txt{font-size:14px;font-weight:500;color:var(--white);line-height:1.5;}
+.choice-item.selected{border-color:var(--accent);background:rgba(165,138,92,.08);}
+
+.choice-item .dot{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--border2);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;transition:all .2s var(--ease);}
+.choice-item.selected .dot{background:var(--accent);border-color:var(--accent);}
+.choice-item.selected .dot::after{content:"✓";font-size:9px;color:var(--ink);font-weight:700;}
+
+.choice-item .box{width:19px;height:19px;border-radius:5px;border:1.5px solid var(--border2);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;transition:all .2s var(--ease);}
+.choice-item.selected .box{background:var(--accent);border-color:var(--accent);}
+.choice-item.selected .box::after{content:"✓";font-size:10px;color:var(--ink);font-weight:700;}
+
+.multi-note{font-size:12px;color:var(--gray2);font-weight:500;margin-bottom:14px;display:block;font-style:italic;}
+
+.slider-wrap{padding:22px 4px 6px;}
+.slider-value{text-align:center;font-family:var(--f-display);font-size:48px;font-weight:600;color:var(--accent);margin-bottom:20px;}
+.slider-input{-webkit-appearance:none;width:100%;height:3px;border-radius:100px;
+  background:linear-gradient(90deg,var(--accent) var(--pct,50%), rgba(255,255,255,.10) var(--pct,50%));
+  outline:none;cursor:pointer;}
+.slider-input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;
+  background:var(--white);border:3px solid var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.4);cursor:pointer;}
+.slider-input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--white);
+  border:3px solid var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.4);cursor:pointer;}
+.slider-labels{display:flex;justify-content:space-between;margin-top:12px;font-size:12px;color:var(--gray2);font-weight:500;}
+
+.wizard-actions{margin-top:36px;}
+.wizard-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:20px;gap:12px;flex-wrap:wrap;}
+
+.cal-days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:16px;}
+.cal-day{flex:0 0 auto;min-width:58px;padding:11px 6px;border-radius:var(--r-sm);border:1px solid var(--border2);
+  background:rgba(255,255,255,.02);text-align:center;cursor:pointer;transition:all .2s var(--ease);}
+.cal-day .dow{font-size:9.5px;color:var(--gray2);text-transform:uppercase;font-weight:600;letter-spacing:.04em;}
+.cal-day .dnum{font-size:16px;font-weight:600;margin:4px 0 2px;color:var(--white);}
+.cal-day .dmonth{font-size:9.5px;color:var(--gray2);}
+.cal-day:hover{border-color:var(--accent-soft);}
+.cal-day.selected{background:rgba(165,138,92,.10);border-color:var(--accent);}
+
+.cal-times{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;margin-bottom:8px;}
+.cal-time{padding:11px 6px;text-align:center;border-radius:var(--r-sm);border:1px solid var(--border2);
+  background:rgba(255,255,255,.02);font-size:12.5px;font-weight:500;cursor:pointer;transition:all .2s var(--ease);color:var(--white);}
+.cal-time:hover{border-color:var(--accent-soft);}
+.cal-time.selected{background:var(--accent);color:var(--ink);border-color:var(--accent);font-weight:600;}
+.cal-time.disabled{opacity:.22;cursor:not-allowed;text-decoration:line-through;}
+.cal-note{font-size:12px;color:var(--gray2);margin:6px 0 10px;line-height:1.65;}
+
+.summary-box{border:1px solid var(--border2);border-radius:var(--r-md);padding:20px;margin-bottom:8px;background:rgba(255,255,255,.02);}
+.summary-row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;font-size:13px;border-bottom:1px solid var(--border);}
+.summary-row:last-child{border-bottom:none;}
+.summary-row .k{color:var(--gray2);font-weight:400;}
+.summary-row .v{font-weight:600;text-align:right;color:var(--white);}
+
+.badge-icon{width:50px;height:50px;border:1px solid var(--border2);transform:rotate(45deg);
+  display:flex;align-items:center;justify-content:center;margin:0 auto 22px;}
+.badge-icon span{transform:rotate(-45deg);font-size:16px;display:block;color:var(--accent);}
+.slide-center{text-align:center;}
+.slide-center p{color:var(--gray);font-size:14px;margin:14px 0 30px;line-height:1.8;font-weight:400;}
+
+.explain{padding:78px 0 82px;position:relative;}
+.explain-head{text-align:center;max-width:560px;margin:0 auto 46px;}
+.explain-head .eyebrow{margin-bottom:18px;}
+.explain-head h2{font-size:clamp(21px,3vw,27px);font-weight:600;color:var(--white);}
+.explain-head p{margin-top:14px;color:var(--gray);font-size:14px;line-height:1.75;font-weight:400;}
+.steps-list{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;max-width:740px;margin:0 auto;background:var(--border);gap:1px;}
+.step-row{display:grid;grid-template-columns:56px 1fr;gap:20px;padding:28px 26px;background:var(--card);align-items:start;transition:background .25s;}
+.step-row:hover{background:var(--card2);}
+.step-row .num{font-family:var(--f-display);font-size:22px;font-weight:600;color:var(--accent);opacity:.75;line-height:1;}
+.step-row h3{font-size:13px;font-weight:600;margin-bottom:7px;color:var(--white);letter-spacing:.04em;text-transform:uppercase;}
+.step-row p{font-size:13px;color:var(--gray);line-height:1.75;font-weight:400;}
+
+.cta-final{padding:82px 0 32px;text-align:center;position:relative;}
+.cta-final .eyebrow{margin-bottom:20px;justify-content:center;}
+.cta-final h3{font-size:clamp(20px,2.8vw,27px);font-weight:600;margin-bottom:18px;max-width:540px;margin-left:auto;margin-right:auto;
+  line-height:1.48;color:var(--white);}
+.cta-final h3 em{font-style:italic;font-weight:600;color:var(--cream);}
+.cta-final .sub{font-size:14px;color:var(--gray);max-width:460px;margin:0 auto 32px;line-height:1.75;font-weight:400;}
+
+footer{padding:38px 0;text-align:center;border-top:1px solid var(--border);}
+footer p{font-size:11.5px;color:var(--gray2);letter-spacing:.02em;font-weight:400;}
+
+@media (max-width:640px){
+  .hero{padding:60px 0 42px;}
+  .feat-row{grid-template-columns:1fr;}
+  .diag-frame{padding:34px 22px;border-radius:var(--r-lg);}
+  .step-row{grid-template-columns:42px 1fr;padding:24px 18px;}
+  .wizard-bottom{flex-direction:column-reverse;align-items:flex-start;}
+  .cal-times{grid-template-columns:repeat(auto-fill,minmax(68px,1fr));}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="hero">
+  <div class="container">
+    <div class="logo" style="justify-content:center;">
+      <span class="mark"><span class="inner"></span></span>
+      <span class="txt">Diagnóstico<br><b>de Eficiência Operacional</b></span>
+    </div>
+
+    <span class="eyebrow">SESSÃO DE DIAGNÓSTICO — 100% GRATUITA</span>
+    <h1>Sua empresa fatura bem. Mas no fim do mês, <em>o dinheiro simplesmente não aparece.</em></h1>
+    <p class="hero-sub">Você trabalha mais do que nunca — e sente que o resultado <b>não acompanha o esforço.</b> Em uma conversa privada com nosso time, vamos encontrar exatamente onde sua eficiência operacional e sua margem estão sendo consumidas.</p>
+
+    <div class="feat-row">
+      <div class="feat-card"><div class="ic">◆</div><h4>Leitura Cirúrgica</h4><p>Identificamos onde o dinheiro está vazando, sem achismo.</p></div>
+      <div class="feat-card"><div class="ic">◆</div><h4>Clareza Imediata</h4><p>Você sai da conversa sabendo exatamente o que fazer primeiro.</p></div>
+    </div>
+
+    <div class="hero-cta-wrap">
+      <button class="btn btn-gold" onclick="scrollToDiagnostico()">RESERVAR MEU DIAGNÓSTICO →</button>
+      <p class="hero-foot">Faturamento não é lucro. <b>Clareza, sim.</b></p>
+    </div>
+  </div>
+</header>
+
+<div class="connector"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+
+<section class="belief">
+  <div class="container belief-inner">
+    <h2>Antes de pensar em vender mais...
+      <em>descubra quanto sua empresa já deveria estar guardando — e não está.</em>
+    </h2>
+    <p class="belief-text">
+      Na maioria das empresas que faturam bem, o problema nunca foi vender pouco.<br><br>
+      É o que acontece <b>depois</b> que o dinheiro entra.<br><br>
+      <b>Custos que deveriam ser menores.</b><br>
+      <b>Desperdícios que ninguém nota no dia a dia.</b><br>
+      <b>Valores pagos indevidamente, mês após mês.</b><br>
+      <b>Processos silenciosos consumindo margem.</b><br><br>
+      Dinheiro que já é seu — mas que hoje não está no seu caixa.
+    </p>
+    <p class="belief-close">"Você não precisa vender mais. Precisa parar de perder o que já ganhou."</p>
+  </div>
+</section>
+
+<div class="connector"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+
+<section class="diagnostico" id="diagnostico">
+  <div class="container">
+    <div class="diag-frame">
+      <div class="wizard-inner">
+        <div class="progress-top hidden" id="progressWrap">
+          <span class="lbl" id="progressLbl">Pergunta 1 de 11</span>
+          <span class="pct" id="progressPct">9%</span>
+        </div>
+        <div class="progress-bar-bg hidden" id="progressBarBg">
+          <div class="progress-bar-fill" id="progressFill" style="width:9%;"></div>
+        </div>
+        <div id="slideContainer" class="fade-in"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="connector"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+
+<section class="explain">
+  <div class="container">
+    <div class="explain-head">
+      <span class="eyebrow">O PROCESSO</span>
+      <h2>Como funciona o Diagnóstico</h2>
+      <p>Um método objetivo, em quatro etapas, para localizar exatamente onde está o dinheiro que falta.</p>
+    </div>
+    <div class="steps-list">
+      <div class="step-row"><div class="num">01</div><div><h3>Onde o dinheiro está vazando</h3><p>Mapeamos as áreas da operação que consomem margem hoje e ordenamos por prioridade de impacto.</p></div></div>
+      <div class="step-row"><div class="num">02</div><div><h3>Quanto pode ser recuperado</h3><p>Estimamos o potencial real de redução de custos, eliminação de desperdícios e recuperação de valores.</p></div></div>
+      <div class="step-row"><div class="num">03</div><div><h3>O que fazer primeiro</h3><p>Organizamos as oportunidades por impacto financeiro e facilidade de execução — sem achismo.</p></div></div>
+      <div class="step-row"><div class="num">04</div><div><h3>Seu plano de ação</h3><p>Transformamos o diagnóstico em um plano prático, aplicável sem comprometer a operação atual.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="connector"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+
+<section class="cta-final">
+  <div class="container">
+    <span class="eyebrow">ÚLTIMA CHAMADA</span>
+    <h3>Existe dinheiro dentro da sua empresa que, <em>hoje, está simplesmente escapando.</em></h3>
+    <p class="sub">Cada mês que passa sem esse diagnóstico é um mês de margem que não volta. A conversa é gratuita — a clareza, também.</p>
+    <button class="btn btn-gold" onclick="scrollToDiagnostico()">QUERO DESCOBRIR QUANTO POSSO RECUPERAR</button>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>Diagnóstico de Eficiência Operacional e Financeiro Privado • Atendimento personalizado • Seus dados estão protegidos</p>
+  </div>
+</footer>
+
+</div>
+<script>
+/* ===== CONFIG ===== */
+const WHATSAPP_NUMBER = "5511976729740";
+const START_HOUR = 8, END_HOUR = 19, DAYS_AHEAD = 14;
+
+/*
+  Perguntas com multi:true permitem selecionar VÁRIAS opções.
+  A pergunta "prioridade" é do tipo slider (0 a 10), em etapa própria.
+*/
+const QUESTIONS = [
+  { id:'nome', type:'text', title:'Qual é o seu nome completo?', placeholder:'Digite seu nome completo' },
+  { id:'telefone', type:'tel', title:'Qual o seu telefone?', sub:'É por ele que enviaremos os próximos passos.', placeholder:'(11) 98765-4321' },
+  { id:'email', type:'email', title:'Qual o seu e-mail?', placeholder:'seu@email.com' },
+  { id:'cargo', type:'choice', multi:true, title:'Qual o seu cargo/função?', sub:'Você pode selecionar mais de uma opção.',
+    options:['Sócio/fundador','Diretor','Gerente','Outros'] },
+  { id:'segmento', type:'choice', multi:true, title:'Qual o segmento/setor da sua empresa?', sub:'Você pode selecionar mais de uma opção.',
+    options:['Clínica médica','Clínica odontológica','Clínica multiespecialidade','Varejo Alimentar','Varejo Farmacêutico','Indústria','Outros'] },
+  { id:'faturamento', type:'choice', multi:true, title:'Qual o faturamento mensal da empresa?', sub:'Você pode selecionar mais de uma opção.',
+    options:['Até R$ 50 mil/mês','Até R$ 100 mil/mês','Até R$ 200 mil/mês','Acima de R$ 200 mil/mês'] },
+  { id:'trabalha_muito', type:'choice', multi:true, title:'Você sente que sua empresa trabalha muito, vende, mas no final do mês o dinheiro simplesmente não sobra?', sub:'Você pode selecionar mais de uma opção.',
+    options:['Sim, sinto isso constantemente','Às vezes','Não, minha empresa tem sobra de caixa'] },
+  { id:'despesa_inesperada', type:'choice', multi:true, title:'Quando surge uma despesa inesperada ou uma oportunidade de investimento, sua empresa consegue pagar com tranquilidade ou isso acaba apertando o caixa?', sub:'Você pode selecionar mais de uma opção.',
+    options:['Consigo pagar com tranquilidade','Aperta um pouco o caixa, mas resolvo','Aperta muito e compromete a operação'] },
+  { id:'clareza_dinheiro', type:'choice', multi:true, title:'Hoje, você sente que tem clareza de onde o dinheiro da sua empresa está indo ou termina o mês sem entender por que o caixa não acompanha o faturamento?', sub:'Você pode selecionar mais de uma opção.',
+    options:['Tenho total clareza','Tenho uma ideia, mas não é 100% clara','Não tenho clareza nenhuma'] },
+  { id:'situacao_financeira', type:'choice', multi:true, title:'Hoje, como está a situação financeira da sua empresa?', sub:'Você pode selecionar mais de uma opção.',
+    options:[
+      '🟢 Caixa saudável: pago fornecedores e despesas em dia e não preciso antecipar recebíveis ou recorrer a crédito.',
+      '🟡 Caixa apertado: consigo pagar as contas, mas frequentemente preciso antecipar recebíveis ou reorganizar pagamentos.',
+      '🟠 Pressão financeira: tenho fornecedores/contas/financiamentos para administrar e o caixa fica comprometido no fim do mês.',
+      '🔴 Sem caixa: estou com pagamentos em atraso ou preciso recorrer constantemente a crédito para manter a operação.',
+      '⚪ Não tenho clareza: não consigo dizer exatamente como está o caixa da empresa.'
+    ] },
+  { id:'prioridade', type:'slider', title:'Qual sua prioridade em resolver esse problema?', sub:'Arraste o controle de 0 a 10 para escolher.' }
+];
+
+const state = { slide:'start', currentQuestion:0, answers:{ prioridade:5 }, selectedDate:null, selectedTime:null };
+
+function escapeAttr(s){ return String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'"); }
+function escapeHtmlAttr(s){ return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function isAnswered(q){
+  const v = state.answers[q.id];
+  if(q.type==='choice'){
+    if(q.multi) return Array.isArray(v) && v.length>0;
+    return !!v;
+  }
+  if(q.type==='slider') return true;
+  if(q.type==='text'||q.type==='tel'||q.type==='email') return !!(v && String(v).trim().length>=2);
+  return false;
+}
+
+const slideContainer = document.getElementById('slideContainer');
+const progressWrap = document.getElementById('progressWrap');
+const progressBarBg = document.getElementById('progressBarBg');
+const progressFill = document.getElementById('progressFill');
+const progressLbl = document.getElementById('progressLbl');
+const progressPct = document.getElementById('progressPct');
+
+function scrollToDiagnostico(){ document.getElementById('diagnostico').scrollIntoView({behavior:'smooth'}); }
+function scrollWizardIntoView(){ document.getElementById('diagnostico').scrollIntoView({behavior:'smooth', block:'start'}); }
+
+function render(){
+  slideContainer.classList.remove('fade-in'); void slideContainer.offsetWidth; slideContainer.classList.add('fade-in');
+  if(state.slide==='start'){ hideProgress(); renderStart(); return; }
+  if(state.slide==='question'){ showProgress(); renderQuestion(); return; }
+  if(state.slide==='transition'){ hideProgress(); renderTransition(); return; }
+  if(state.slide==='calendar'){ hideProgress(); renderCalendar(); return; }
+  if(state.slide==='confirm'){ hideProgress(); renderConfirm(); return; }
+  if(state.slide==='done'){ hideProgress(); renderDone(); return; }
+}
+function showProgress(){ progressWrap.classList.remove('hidden'); progressBarBg.classList.remove('hidden'); }
+function hideProgress(){ progressWrap.classList.add('hidden'); progressBarBg.classList.add('hidden'); }
+
+function renderStart(){
+  slideContainer.innerHTML =
+    '<div class="slide-center">'+
+      '<div class="badge-icon"><span>◆</span></div>'+
+      '<h3 class="q-title" style="text-align:center;">Vamos começar seu Diagnóstico</h3>'+
+      '<p>11 perguntas rápidas. Leva menos de 3 minutos.</p>'+
+      '<button class="btn btn-gold btn-block" onclick="startQuiz()">INICIAR DIAGNÓSTICO</button>'+
+    '</div>';
+}
+function startQuiz(){ state.slide='question'; state.currentQuestion=0; render(); scrollWizardIntoView(); }
+
+function renderQuestion(){
+  const idx = state.currentQuestion, q = QUESTIONS[idx], total = QUESTIONS.length;
+  progressLbl.textContent = 'Pergunta '+(idx+1)+' de '+total;
+  const pct = Math.round(((idx+1)/total)*100);
+  progressPct.textContent = pct+'%'; progressFill.style.width = pct+'%';
+
+  let bodyHTML = '';
+  if(q.type==='text'||q.type==='tel'||q.type==='email'){
+    const saved = state.answers[q.id] || '';
+    const inputType = q.type==='text' ? 'text' : q.type;
+    bodyHTML =
+      '<div class="field" id="fieldWrap">'+
+        '<input class="q-input" id="qInput" type="'+inputType+'" placeholder="'+escapeHtmlAttr(q.placeholder)+'" '+
+        'value="'+escapeHtmlAttr(saved)+'" oninput="onFieldInput(\''+q.id+'\')" onkeydown="onFieldKeydown(event)">'+
+        '<p class="field-error">Preencha este campo corretamente.</p>'+
+      '</div>';
+  } else if(q.type==='choice'){
+    const isMulti = !!q.multi;
+    const saved = state.answers[q.id];
+    const savedArr = isMulti ? (Array.isArray(saved) ? saved : []) : null;
+
+    const noteHTML = isMulti ? '<span class="multi-note">✓ Você pode marcar mais de uma opção</span>' : '';
+
+    bodyHTML = noteHTML + '<div class="choice-list">'+q.options.map(function(opt){
+      let sel;
+      if(isMulti){ sel = savedArr.indexOf(opt) !== -1 ? 'selected' : ''; }
+      else { sel = (saved===opt) ? 'selected' : ''; }
+      const markerHTML = isMulti ? '<span class="box"></span>' : '<span class="dot"></span>';
+      return '<button type="button" class="choice-item '+sel+'" onclick="selectChoice(\''+q.id+'\',\''+escapeAttr(opt)+'\','+isMulti+')">'+
+        '<span class="txt">'+opt+'</span>'+markerHTML+'</button>';
+    }).join('')+'</div>';
+  } else if(q.type==='slider'){
+    const val = state.answers.prioridade, pctSlider = (val/10)*100;
+    bodyHTML =
+      '<div class="slider-wrap">'+
+        '<div class="slider-value" id="sliderValue">'+val+'</div>'+
+        '<input type="range" min="0" max="10" step="1" value="'+val+'" class="slider-input" id="sliderInput" '+
+        'style="--pct:'+pctSlider+'%;" oninput="onSliderInput(this.value)">'+
+        '<div class="slider-labels"><span>0</span><span>5</span><span>10</span></div>'+
+      '</div>';
+  }
+
+  const isLast = idx === QUESTIONS.length-1;
+  const continueLabel = isLast ? 'FINALIZAR PERGUNTAS' : 'Próximo →';
+  const disabledAttr = isAnswered(q) ? '' : 'disabled';
+
+  slideContainer.innerHTML =
+    '<h3 class="q-title">'+q.title+'</h3>'+
+    (q.sub ? '<p class="q-sub">'+q.sub+'</p>' : '<div style="height:6px;"></div>')+
+    bodyHTML+
+    '<div class="wizard-actions">'+
+      '<button class="btn btn-gold btn-block" id="btnContinue" onclick="goNext()" '+disabledAttr+'>'+continueLabel+'</button>'+
+    '</div>'+
+    '<div class="wizard-bottom">'+
+      '<button class="link-back" onclick="goBack()">← Voltar</button>'+
+      '<span class="lock-note">🔒 Seus dados estão protegidos</span>'+
+    '</div>';
+
+  const inputEl = document.getElementById('qInput');
+  if(inputEl) inputEl.focus();
+}
+
+function onFieldInput(qid){
+  const el = document.getElementById('qInput');
+  state.answers[qid] = el.value;
+  const q = QUESTIONS.filter(function(i){ return i.id===qid; })[0];
+  const btn = document.getElementById('btnContinue');
+  if(btn) btn.disabled = !isAnswered(q);
+  const wrap = document.getElementById('fieldWrap');
+  if(wrap) wrap.classList.remove('invalid');
+}
+function onFieldKeydown(evt){ if(evt.key==='Enter'){ evt.preventDefault(); goNext(); } }
+
+function selectChoice(qid, value, isMulti){
+  if(isMulti){
+    let arr = Array.isArray(state.answers[qid]) ? state.answers[qid].slice() : [];
+    const i = arr.indexOf(value);
+    if(i === -1){ arr.push(value); } else { arr.splice(i,1); }
+    state.answers[qid] = arr;
+  } else {
+    state.answers[qid] = value;
+  }
+  renderQuestion();
+}
+
+function onSliderInput(value){
+  state.answers.prioridade = parseInt(value,10);
+  const pct = (value/10)*100;
+  document.getElementById('sliderInput').style.setProperty('--pct', pct+'%');
+  document.getElementById('sliderValue').textContent = value;
+}
+
+function goNext(){
+  const idx = state.currentQuestion, q = QUESTIONS[idx];
+  if(!isAnswered(q)){
+    const wrap = document.getElementById('fieldWrap');
+    if(wrap) wrap.classList.add('invalid');
+    return;
+  }
+  if(idx < QUESTIONS.length-1){ state.currentQuestion = idx+1; render(); }
+  else { state.slide = 'transition'; render(); }
+  scrollWizardIntoView();
+}
+function goBack(){
+  if(state.slide==='question'){
+    if(state.currentQuestion>0){ state.currentQuestion--; render(); }
+    else { state.slide='start'; render(); }
+  } else if(state.slide==='transition'){
+    state.slide='question'; state.currentQuestion = QUESTIONS.length-1; render();
+  } else if(state.slide==='calendar'){
+    state.slide='transition'; render();
+  } else if(state.slide==='confirm'){
+    state.slide='calendar'; render();
+  }
+  scrollWizardIntoView();
+}
+
+function renderTransition(){
+  slideContainer.innerHTML =
+    '<div class="slide-center">'+
+      '<div class="badge-icon"><span>✓</span></div>'+
+      '<h3 class="q-title" style="text-align:center;">Perguntas concluídas!</h3>'+
+      '<p>Agora vamos agendar sua conversa privada para analisar suas respostas com calma.</p>'+
+      '<button class="btn btn-gold btn-block" onclick="goToCalendar()">ESCOLHER DATA E HORÁRIO</button>'+
+      '<div style="margin-top:16px;text-align:center;"><button class="link-back" onclick="goBack()">← Voltar</button></div>'+
+    '</div>';
+}
+function goToCalendar(){ state.slide='calendar'; render(); scrollWizardIntoView(); }
+
+const MONTHS_FULL = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const MONTHS_SHORT = ['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
+const WEEK_SHORT = ['DOM','SEG','TER','QUA','QUI','SEX','SÁB'];
+const WEEK_FULL = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+
+function generateDays(){
+  const days = []; const today = new Date(); today.setHours(0,0,0,0);
+  for(let i=0;i<DAYS_AHEAD;i++){ const d = new Date(today); d.setDate(d.getDate()+i); days.push(d); }
+  return days;
+}
+function generateTimeSlots(){
+  const slots = [];
+  for(let h=START_HOUR;h<=END_HOUR;h++){ slots.push(String(h).padStart(2,'0')+':00'); }
+  return slots;
+}
+function formatDateFull(d){ return d.getDate()+' de '+MONTHS_FULL[d.getMonth()]+' ('+WEEK_FULL[d.getDay()]+')'; }
+function isSlotDisabled(d, timeStr){
+  const now = new Date();
+  const isToday = d.toDateString() === now.toDateString();
+  if(!isToday) return false;
+  const hour = parseInt(timeStr.split(':')[0],10);
+  return hour <= now.getHours();
+}
+
+function renderCalendar(){
+  const days = generateDays(); const slots = generateTimeSlots();
+  const daysHTML = days.map(function(d){
+    const key = d.toISOString().slice(0,10);
+    const isSel = state.selectedDate === key;
+    return '<div class="cal-day '+(isSel?'selected':'')+'" onclick="selectDay(\''+key+'\')">'+
+      '<div class="dow">'+WEEK_SHORT[d.getDay()]+'</div>'+
+      '<div class="dnum">'+d.getDate()+'</div>'+
+      '<div class="dmonth">'+MONTHS_SHORT[d.getMonth()]+'</div>'+
+    '</div>';
+  }).join('');
+
+  let timesHTML = '<p class="cal-note">Selecione uma data para ver os horários disponíveis.</p>';
+  if(state.selectedDate){
+    const selDateObj = days.filter(function(d){ return d.toISOString().slice(0,10)===state.selectedDate; })[0];
+    timesHTML = '<p class="cal-note">Horários disponíveis para '+formatDateFull(selDateObj)+':</p>'+
+      '<div class="cal-times">'+slots.map(function(t){
+        const disabled = isSlotDisabled(selDateObj, t);
+        const isSel = state.selectedTime===t && !disabled;
+        const cls = 'cal-time'+(isSel?' selected':'')+(disabled?' disabled':'');
+        const clickAttr = disabled ? '' : 'onclick="selectTime(\''+t+'\')"';
+        return '<div class="'+cls+'" '+clickAttr+'>'+t+'</div>';
+      }).join('')+'</div>';
+  }
+
+  const canContinue = state.selectedDate && state.selectedTime;
+
+  slideContainer.innerHTML =
+    '<h3 class="q-title">Escolha data e horário</h3>'+
+    '<p class="q-sub">Selecione o melhor dia e horário para sua conversa privada com nosso especialista.</p>'+
+    '<div class="cal-days">'+daysHTML+'</div>'+
+    timesHTML+
+    '<div class="wizard-actions">'+
+      '<button class="btn btn-gold btn-block" id="btnCalContinue" onclick="goToConfirm()" '+(canContinue?'':'disabled')+'>Confirmar Agendamento →</button>'+
+    '</div>'+
+    '<div class="wizard-bottom">'+
+      '<button class="link-back" onclick="goBack()">← Voltar</button>'+
+      '<span class="lock-note">🔒 Seus dados estão protegidos</span>'+
+    '</div>';
+}
+
+function selectDay(key){ state.selectedDate = key; state.selectedTime = null; renderCalendar(); }
+function selectTime(t){ state.selectedTime = t; renderCalendar(); }
+function goToConfirm(){
+  if(!state.selectedDate || !state.selectedTime) return;
+  state.slide = 'confirm'; render(); scrollWizardIntoView();
+}
+
+function renderConfirm(){
+  const dateObj = new Date(state.selectedDate+'T00:00:00');
+  const dataFormatada = formatDateFull(dateObj);
+  const a = state.answers;
+
+  function fmt(v){
+    if(Array.isArray(v)) return v.length ? v.join(', ') : '-';
+    return v || '-';
+  }
+
+  const summaryRows = [
+    ['Nome', fmt(a.nome)],
+    ['Telefone', fmt(a.telefone)],
+    ['E-mail', fmt(a.email)],
+    ['Cargo/função', fmt(a.cargo)],
+    ['Segmento', fmt(a.segmento)],
+    ['Faturamento mensal', fmt(a.faturamento)],
+    ['Trabalha muito, dinheiro não sobra', fmt(a.trabalha_muito)],
+    ['Despesa inesperada / investimento', fmt(a.despesa_inesperada)],
+    ['Clareza sobre o dinheiro', fmt(a.clareza_dinheiro)],
+    ['Situação financeira', fmt(a.situacao_financeira)],
+    ['Prioridade em resolver', (a.prioridade!==undefined ? a.prioridade+'/10' : '-')],
+    ['Data escolhida', dataFormatada],
+    ['Horário', state.selectedTime]
+  ];
+  const summaryHTML = summaryRows.map(function(row){
+    return '<div class="summary-row"><span class="k">'+row[0]+'</span><span class="v">'+row[1]+'</span></div>';
+  }).join('');
+
+  slideContainer.innerHTML =
+    '<h3 class="q-title">Confira e confirme seu agendamento</h3>'+
+    '<p class="q-sub">Revise seus dados antes de enviar. Você será redirecionado ao WhatsApp para finalizar.</p>'+
+    '<div class="summary-box">'+summaryHTML+'</div>'+
+    '<div class="wizard-actions">'+
+      '<button class="btn btn-gold btn-block" onclick="finishAndRedirect()">CONFIRMAR E ENVIAR PARA WHATSAPP →</button>'+
+    '</div>'+
+    '<div class="wizard-bottom">'+
+      '<button class="link-back" onclick="goBack()">← Voltar</button>'+
+      '<span class="lock-note">🔒 Seus dados estão protegidos</span>'+
+    '</div>';
+}
+
+function buildWhatsAppMessage(){
+  const a = state.answers;
+  const dateObj = new Date(state.selectedDate+'T00:00:00');
+  const dataFormatada = formatDateFull(dateObj);
+
+  function fmt(v){
+    if(Array.isArray(v)) return v.length ? v.join(', ') : '-';
+    return v || '-';
+  }
+
+  let msg = 'Olá! Acabei de preencher o Diagnóstico de Eficiência Operacional e Financeiro Privado no site.%0A%0A';
+  msg += '*Nome:* '+fmt(a.nome)+'%0A';
+  msg += '*Telefone:* '+fmt(a.telefone)+'%0A';
+  msg += '*E-mail:* '+fmt(a.email)+'%0A';
+  msg += '*Cargo/função:* '+fmt(a.cargo)+'%0A';
+  msg += '*Segmento:* '+fmt(a.segmento)+'%0A';
+  msg += '*Faturamento mensal:* '+fmt(a.faturamento)+'%0A';
+  msg += '*Trabalha muito, dinheiro não sobra:* '+fmt(a.trabalha_muito)+'%0A';
+  msg += '*Despesa inesperada/investimento:* '+fmt(a.despesa_inesperada)+'%0A';
+  msg += '*Clareza sobre o dinheiro:* '+fmt(a.clareza_dinheiro)+'%0A';
+  msg += '*Situação financeira:* '+fmt(a.situacao_financeira)+'%0A';
+  msg += '*Prioridade em resolver:* '+(a.prioridade!==undefined ? a.prioridade+'/10' : '-')+'%0A%0A';
+  msg += '*Data escolhida:* '+dataFormatada+'%0A';
+  msg += '*Horário:* '+state.selectedTime+'%0A%0A';
+  msg += 'Gostaria de confirmar meu Diagnóstico gratuito!';
+  return msg;
+}
+
+function finishAndRedirect(){
+  const message = buildWhatsAppMessage();
+  const url = 'https://wa.me/'+WHATSAPP_NUMBER+'?text='+message;
+  state.slide = 'done'; render(); scrollWizardIntoView();
+  setTimeout(function(){ window.open(url, '_blank'); }, 900);
+}
+
+function renderDone(){
+  slideContainer.innerHTML =
+    '<div class="slide-center">'+
+      '<div class="badge-icon"><span>◆</span></div>'+
+      '<h3 class="q-title" style="text-align:center;">Agendamento confirmado!</h3>'+
+      '<p>Você será redirecionado para o WhatsApp em instantes para finalizar a confirmação com nosso time.</p>'+
+      '<a class="btn btn-gold btn-block" href="https://wa.me/'+WHATSAPP_NUMBER+'?text='+buildWhatsAppMessage()+'" target="_blank">ABRIR WHATSAPP AGORA →</a>'+
+    '</div>';
+}
+
+render();
+</script>
+</body>
+</html>
